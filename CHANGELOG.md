@@ -31,6 +31,11 @@
 
 Install only the [latest GitHub Release](https://github.com/bimwright/rvt-mcp/releases/latest). v0.1.0–v0.5.0 are kept as git tags for history; any GitHub Releases for them are no longer published, and the legacy NuGet package `Bimwright.Rvt.Server` (0.1–0.3) is obsolete.
 
+## Unreleased (yarinsa/rvt-mcp `elad` branch)
+
+- New tool `revit_preview_changes` (in `modify`) shows a change before it is made. It takes the `commands` list of `revit_batch_execute`, runs it, exports one view before and after, rolls everything back and returns before, after and diff images, so after approval the same list goes to `revit_batch_execute`. Only `move_elements` for now. Both images share one frame around the changed elements, or the view's own crop with `frame='view'`. On a workshared model it refuses elements the user does not already own and says who holds each, and reports any that ended up borrowed. History records no change.
+- Catalog counts: `--toolsets all` **264**, adaptive bake **264**, and bare defaults **66**.
+
 ## v2.6.0 - 2026-12-15
 
 MCP 2026-07-28 (SDK 2.4.1, Tasks, Skills), Optical Glass activity toast, `.bwreport` report sharing, the family installer contract (BW-INSTALL-001), controlled failure & element-creation fixes, and always-load tool metadata budget hardening.
