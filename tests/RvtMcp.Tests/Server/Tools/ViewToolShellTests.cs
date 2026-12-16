@@ -17,6 +17,7 @@ namespace RvtMcp.Tests
             "revit_analyze_sheet_layout",
             "revit_capture_view_image",
             "revit_create_camera_view",
+            "revit_create_review_view",
             "revit_create_view",
             "revit_place_view_on_sheet",
             "revit_set_view_crop",

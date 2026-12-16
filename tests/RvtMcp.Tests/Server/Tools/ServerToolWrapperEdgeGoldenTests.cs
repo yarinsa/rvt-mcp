@@ -84,6 +84,7 @@ namespace RvtMcp.Tests
             yield return ReadOnly("revit_set_project_info");
             yield return ReadOnly("revit_capture_view_image");
             yield return ReadOnly("revit_preview_changes");
+            yield return ReadOnly("revit_create_review_view");
             yield return ReadOnly("revit_set_view_crop");
             yield return ReadOnly("revit_set_view_scale");
             yield return ReadOnly("revit_activate_view");

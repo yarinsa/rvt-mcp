@@ -1,6 +1,6 @@
 {
   "generated_by": "ToolsListSnapshotTests",
-  "tool_count": 263,
+  "tool_count": 265,
   "tools": [
     {
       "name": "revit_accept_bake_suggestion",
@@ -2338,6 +2338,52 @@
       },
       "annotations": {
         "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "revit_create_review_view",
+      "description_hash": "sha256:f673eda3ff064cb31e41506dc43ff28cbbeb0c125b362b06e312998e3d5d8bcb",
+      "inputSchema": {
+        "properties": {
+          "activate": {
+            "description": "",
+            "type": "Boolean"
+          },
+          "context": {
+            "description": "'fade' (default) shows other model elements halftone and transparent; 'normal' leaves them as they are.",
+            "type": "String"
+          },
+          "context_transparency": {
+            "description": "",
+            "type": "Int32"
+          },
+          "direction": {
+            "description": "",
+            "type": "Double[]"
+          },
+          "element_ids": {
+            "description": "",
+            "type": "Int64[]"
+          },
+          "pad_mm": {
+            "description": "",
+            "type": "Double"
+          },
+          "view_name": {
+            "description": "Name of the 3D view to create or update; default 'MCP Review'.",
+            "type": "String"
+          }
+        },
+        "required": [
+          "element_ids"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false
@@ -6573,6 +6619,44 @@
       },
       "annotations": {
         "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "revit_preview_changes",
+      "description_hash": "sha256:80437edc8da2ff3ed011060c0c60721e9892705fdf097e826aede8401d8b27eb",
+      "inputSchema": {
+        "properties": {
+          "commands": {
+            "description": "",
+            "type": "String"
+          },
+          "frame": {
+            "description": "'changes' (default) crops both images to the changed elements for the export only; 'view' keeps the view's own crop.",
+            "type": "String"
+          },
+          "include_image": {
+            "description": "",
+            "type": "Boolean"
+          },
+          "pixel_size": {
+            "description": "",
+            "type": "Int32"
+          },
+          "view_id": {
+            "description": "Plan, elevation, section or 3D view to export; default the active view.",
+            "type": "Nullable`1"
+          }
+        },
+        "required": [
+          "commands"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false

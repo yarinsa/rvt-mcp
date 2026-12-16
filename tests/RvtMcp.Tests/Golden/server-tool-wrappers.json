@@ -1275,6 +1275,28 @@
       "result": "Error: golden probe failure"
     }
   },
+  "revit_create_review_view": {
+    "success": {
+      "calls": [
+        {
+          "command": "create_review_view",
+          "params": "{\"element_ids\":null,\"view_name\":null,\"pad_mm\":600.0,\"context\":\"fade\",\"context_transparency\":60,\"direction\":null,\"activate\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "{\r\n  \"golden_probe\": true,\r\n  \"items\": [\r\n    1,\r\n    2\r\n  ]\r\n}"
+    },
+    "failure": {
+      "calls": [
+        {
+          "command": "create_review_view",
+          "params": "{\"element_ids\":null,\"view_name\":null,\"pad_mm\":600.0,\"context\":\"fade\",\"context_transparency\":60,\"direction\":null,\"activate\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "Error: golden probe failure"
+    }
+  },
   "revit_create_revision": {
     "success": {
       "calls": [

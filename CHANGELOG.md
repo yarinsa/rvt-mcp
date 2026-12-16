@@ -34,7 +34,8 @@ Install only the [latest GitHub Release](https://github.com/bimwright/rvt-mcp/re
 ## Unreleased (yarinsa/rvt-mcp `elad` branch)
 
 - New tool `revit_preview_changes` (in `modify`) shows a change before it is made. It takes the `commands` list of `revit_batch_execute`, runs it, exports one view before and after, rolls everything back and returns before, after and diff images, so after approval the same list goes to `revit_batch_execute`. Only `move_elements` for now. Both images share one frame around the changed elements, or the view's own crop with `frame='view'`. On a workshared model it refuses elements the user does not already own and says who holds each, and reports any that ended up borrowed. History records no change.
-- Catalog counts: `--toolsets all` **264**, adaptive bake **264**, and bare defaults **66**.
+- New tool `revit_create_review_view` (in `view`) shows given elements in a 3D view of their own: a section box around them with a margin, a camera pointed at them and every other model element faded. It changes no model element, only that one view, so on a workshared model it borrows nothing; a view held by another user is refused with who holds it.
+- Catalog counts: `--toolsets all` **265**, adaptive bake **265**, and bare defaults **67**.
 
 ## v2.6.0 - 2026-12-15
 

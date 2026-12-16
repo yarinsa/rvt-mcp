@@ -119,6 +119,23 @@ namespace RvtMcp.Server
             return await ToolGateway.CallAsync("set_view_style", new { view_id, view_name, display_style, detail_level });
         }
 
+        [McpServerTool(Name = "revit_create_review_view", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description(
+            "Show given elements in a 3D view of their own, to review a change or explain a problem: creates an isometric 3D view (or updates the one with view_name), sets a section box around the elements with pad_mm on each side, points the camera at them and fades every other model element. " +
+            "It changes no model element; it replaces the section box, camera and element graphics of that one view, and removes its view template. Restore with Revit Undo. " +
+            "Then colour elements with revit_override_element_graphics (view_id) and export with revit_capture_view_image (view_id). " +
+            "direction is where the camera looks, [x,y,z]; default [-1,1,-1] (from the south-east, above). activate=true also opens the view in Revit. " +
+            "Example: element_ids=[1234,5678], view_name='MCP Review', pad_mm=600. Call revit_survey_change_impact first and read back the result.")]
+        public static async Task<string> CreateReviewView(long[] element_ids,
+            [System.ComponentModel.Description("Name of the 3D view to create or update; default 'MCP Review'.")] string view_name = null,
+            double pad_mm = 600,
+            [System.ComponentModel.Description("'fade' (default) shows other model elements halftone and transparent; 'normal' leaves them as they are.")] string context = "fade",
+            int context_transparency = 60, double[] direction = null, bool activate = false)
+        {
+            var blocked = ServerState.BlockIfReadOnly("create_review_view");
+            if (blocked != null) return blocked;
+            return await ToolGateway.CallAsync("create_review_view", new { element_ids, view_name, pad_mm, context, context_transparency, direction, activate });
+        }
+
         [McpServerTool(Name = "revit_set_view_orientation", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description(
             "Replace a 3D view's camera orientation; restore it with Revit Undo. The default 3D view ({3D}, or {3D - user} when workshared) only moves its temporary camera, which is not saved and has no Undo. " +
             "Pass view_name or view_id; without them the active view is used. To capture the result, e.g. for turntable images, pass the returned view.view_id to revit_capture_view_image, which otherwise exports the active view. " +

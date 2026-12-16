@@ -157,6 +157,10 @@
     "calls": [],
     "result": "{\r\n  \"success\": false,\r\n  \"error\": \"read_only_mode\",\r\n  \"tool\": \"preview_changes\",\r\n  \"message\": \"Tool 'preview_changes' is disabled because the server is running with --read-only.\"\r\n}"
   },
+  "revit_create_review_view:read_only": {
+    "calls": [],
+    "result": "{\r\n  \"success\": false,\r\n  \"error\": \"read_only_mode\",\r\n  \"tool\": \"create_review_view\",\r\n  \"message\": \"Tool 'create_review_view' is disabled because the server is running with --read-only.\"\r\n}"
+  },
   "revit_set_view_crop:read_only": {
     "calls": [],
     "result": "{\r\n  \"success\": false,\r\n  \"error\": \"read_only_mode\",\r\n  \"tool\": \"set_view_crop\",\r\n  \"message\": \"Tool 'set_view_crop' is disabled because the server is running with --read-only.\"\r\n}"
